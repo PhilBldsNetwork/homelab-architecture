@@ -1,0 +1,21 @@
+# OS & Sync Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Sensitive Local Configs & Exports
+.env
+*.local.md
+*.key
+*.pem
+*.ovpn
+*.conf
+secrets/
+backups/
