@@ -6,12 +6,27 @@ Visual reference for the transition from **Phase 1 (Owned Hardware)** to the **T
 
 ## 1. Phase 1 Topology (Current Owned Hardware)
 
+Currently operating on a **single flat network (no VLAN segmentation yet)** as the starting baseline.
+
+![Current Home Network Topology Diagram](../assets/current-network-topology.jpg)
+
+> **Diagram Notes:**
+> - **"Desktop PC (Win 10)"** next to the Synology NAS in the visual diagram represents the **HP EliteDesk Mini #1** (Windows).
+> - **Synology DS923+:** Built with 4×4TB drives (16TB total raw); currently using a 4TB RAID allocation with plans to re-RAID cleanly once dedicated compute servers are added.
+> - Exact switch port mappings and details for the secondary/TV PC will be updated once finalized.
+
 ```mermaid
 flowchart LR
     ISP["ISP Modem / WAN"] --> MFW["Meraki Go Firewall (Owned)<br/>Edge Security | DHCP | Routing"]
     MFW -->|"1GbE"| MSW["Meraki Go 5-Port Switch (Owned)<br/>Phase 1 Core Switching"]
-    MSW -->|"1GbE"| NAS["Synology DS923+ (Owned)<br/>16TB Storage<br/>Plex | Photos | Documents"]
+    MSW -->|"1GbE"| NAS["Synology DS923+ (Owned)<br/>4x4TB (16TB Total)"]
     MSW -->|"1GbE"| MON["HP EliteDesk Mini #1 (Owned - Windows)<br/>16GB RAM | 512GB SSD<br/>Docker: Pi-hole | Uptime Kuma | LibreNMS"]
+    MSW -->|"Desk Drop (1GbE)"| LAPTOP["Work Laptop<br/>(ASUS Vivobook Pro 15-inch)"]
+    MSW -->|"1GbE"| USW["Unmanaged 5-Port Switch"]
+    USW --> TV["LG 4K Smart TV"]
+    USW --> TVPC["SFF Desktop (TV PC)"]
+    TVPC -.->|"HDMI"| TV
+    USW --> AP["Meraki Go AP (Wi-Fi)<br/>Echo Dots | Smart Thermostat | Tablets"]
     MON -.->|"SNMP / HTTP Health Checks"| NAS
 ```
 

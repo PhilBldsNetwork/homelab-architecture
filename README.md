@@ -49,6 +49,7 @@ flowchart TB
 
 | File | Description |
 | :--- | :--- |
+| [assets/current-network-topology.jpg](assets/current-network-topology.jpg) | Visual diagram of the current flat-network Phase 1 home topology |
 | [docs/hardware-bom.md](docs/hardware-bom.md) | Full hardware inventory, owned vs. planned Bill of Materials, specs, and cost estimates |
 | [docs/network-and-vlans.md](docs/network-and-vlans.md) | Proposed VLAN segmentation, IP subnet plan, firewall policy matrix, and DNS/DHCP design |
 | [docs/architecture-diagrams.md](docs/architecture-diagrams.md) | Phase 1 vs. Target logical topologies, backup dataflow, and 25U physical rack layout |
