@@ -1,6 +1,6 @@
 # Network Segmentation & VLAN Plan
 
-> **Note:** In **Phase 1**, the owned **Meraki Go Firewall** and **Meraki Go 5-Port Switch** handle edge routing, DHCP reservations, and local switching. The subnets, VLAN IDs, and gateway IPs below are a **proposed design template** for when the FortiGate VM and Aruba 2930F 24-Port switch are introduced in **Phase 2**. Adjust the IP scheme if your existing home network uses a conflicting range.
+> **Note:** In **Phase 1**, the owned **Meraki Go Firewall** and **Meraki Go 8-Port Switch** handle edge routing, DHCP reservations, and local switching on a flat network. The subnets, VLAN IDs, and gateway IPs below are a **proposed design template** for when the FortiGate VM and Aruba 2930F 24-Port switch are introduced in **Phase 2**. Adjust the IP scheme if your existing home network uses a conflicting range.
 
 ---
 

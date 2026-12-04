@@ -9,7 +9,7 @@ This inventory separates **currently owned equipment** (used immediately in Phas
 | Role | Device / Model | Primary Purpose | Current Specs / OS | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Interim Firewall** | Meraki Go Firewall | Phase 1 edge security, NAT, DHCP, and basic segmentation | Cloud-managed appliance | **Owned** |
-| **Interim Switch** | Meraki Go 5-Port Switch | Phase 1 LAN switching for NAS and monitoring node | 5-port Gigabit switch | **Owned** |
+| **Interim Switch** | Meraki Go 8-Port Switch | Phase 1 LAN switching for NAS, deskstation, and mini PCs | 8-port Gigabit switch | **Owned** |
 | **NAS / Primary Storage** | Synology DS923+ | Plex, Photos, Documents, Primary Storage | 16TB Installed | **Owned** |
 | **Monitoring Server** | HP EliteDesk Mini (#1) | LibreNMS, Uptime Kuma, Docker, Pi-hole | 16GB RAM, 512GB SSD, Windows | **Owned** |
 
@@ -38,7 +38,7 @@ This inventory separates **currently owned equipment** (used immediately in Phas
 
 ## 3. Hardware Selection Notes
 
-- **Meraki Go Firewall & 5-Port Switch (Owned):** Provides a clean, managed Phase 1 network right out of the box without relying on an ISP combo router. Once the FortiGate VM and Aruba 2930F are deployed in Phase 2, the Meraki Go gear can either stay at the home/WAN edge or be repurposed for the offsite backup location.
+- **Meraki Go Firewall & 8-Port Switch (Owned):** Provides a clean, managed Phase 1 network right out of the box without relying on an ISP combo router. Once the FortiGate VM and Aruba 2930F are deployed in Phase 2, the Meraki Go gear can either stay at the home/WAN edge or be repurposed for the offsite backup location.
 - **Aruba 2930F 24-Port:** Supports full Layer 3 static/dynamic routing, 802.1Q VLAN tagging, ACLs, SNMP telemetry for LibreNMS, and port mirroring (SPAN) required to feed network traffic to Security Onion on Server #2.
 - **Supermicro 5019A (Server #1):** Compact 1U platform ideal for hosting Proxmox VE with Windows Server (AD DS, DNS, DHCP) plus the FortiGate VM (if virtualized on Server #1) with mirrored 2TB SATA SSDs for OS/VM resilience.
 - **Supermicro SYS-1019D-8C / Xeon-D (Server #2):** High core/thread density and 64GB RAM are well-suited for Security Onion's packet capture/indexing pipeline alongside Wazuh manager and backup staging on 2x 4TB SATA SSDs in RAID 1.

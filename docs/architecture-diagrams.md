@@ -11,24 +11,36 @@ Currently operating on a **single flat network (no VLAN segmentation yet)** as t
 ![Current Home Network Topology Diagram](../assets/current-network-topology.jpg)
 
 > **Diagram Notes:**
-> - **"Desktop PC (Win 10)"** next to the Synology NAS in the visual diagram represents the **HP EliteDesk Mini #1** (Windows).
+> - **Reference Image Note:** The uploaded image above shows the pre-cleanup layout. After re-cabling, the core switch is confirmed as a **Meraki Go 8-Port Switch** with the TV and TV HP Elite Mini wired directly into Ports 5–6 (see updated Mermaid diagram and port table below).
+> - **"Desktop PC (Win 10)"** next to the Synology NAS in the visual diagram represents the **Rack HP Elite Mini** (`HP EliteDesk Mini #1`, Windows).
 > - **Synology DS923+:** Built with 4×4TB drives (16TB total raw); currently using a 4TB RAID allocation with plans to re-RAID cleanly once dedicated compute servers are added.
-> - Exact switch port mappings and details for the secondary/TV PC will be updated once finalized.
+> - **Remaining Ports & Wireless:** Ports 7–8 (including the Meraki Go AP uplink) and full PC specs will be documented once confirmed.
 
 ```mermaid
 flowchart LR
     ISP["ISP Modem / WAN"] --> MFW["Meraki Go Firewall (Owned)<br/>Edge Security | DHCP | Routing"]
-    MFW -->|"1GbE"| MSW["Meraki Go 5-Port Switch (Owned)<br/>Phase 1 Core Switching"]
-    MSW -->|"1GbE"| NAS["Synology DS923+ (Owned)<br/>4x4TB (16TB Total)"]
-    MSW -->|"1GbE"| MON["HP EliteDesk Mini #1 (Owned - Windows)<br/>16GB RAM | 512GB SSD<br/>Docker: Pi-hole | Uptime Kuma | LibreNMS"]
-    MSW -->|"Desk Drop (1GbE)"| LAPTOP["Work Laptop<br/>(ASUS Vivobook Pro 15-inch)"]
-    MSW -->|"1GbE"| USW["Unmanaged 5-Port Switch"]
-    USW --> TV["LG 4K Smart TV"]
-    USW --> TVPC["SFF Desktop (TV PC)"]
-    TVPC -.->|"HDMI"| TV
-    USW --> AP["Meraki Go AP (Wi-Fi)<br/>Echo Dots | Smart Thermostat | Tablets"]
+    MFW -->|"Port 1 (Internet)"| MSW["Meraki Go 8-Port Switch (Owned)<br/>Phase 1 Core Switching"]
+    MSW -->|"Port 2"| NAS["Synology DS923+ NAS (Owned)<br/>4x4TB (16TB Total)"]
+    MSW -->|"Port 3"| DESK["Deskstation<br/>(Workstation Drop)"]
+    MSW -->|"Port 4"| MON["Rack HP Elite Mini (Owned)<br/>Monitoring / Docker / Pi-hole"]
+    MSW -->|"Port 5"| TV["TV<br/>(LG 4K Smart TV)"]
+    MSW -->|"Port 6"| TVMINI["TV HP Elite Mini (Owned)<br/>Streaming Host"]
+    TVMINI -.->|"HDMI"| TV
     MON -.->|"SNMP / HTTP Health Checks"| NAS
 ```
+
+### Meraki Go 8-Port Switch Port Map (Current Flat VLAN)
+
+| Port | Connected Device | Notes |
+| :---: | :--- | :--- |
+| **Port 1** | Internet (Meraki Go Firewall) | WAN/gateway uplink |
+| **Port 2** | NAS (Synology DS923+) | 4×4TB (16TB total raw) |
+| **Port 3** | Deskstation | Desk workstation drop |
+| **Port 4** | Rack HP Elite Mini | Monitoring / core services node |
+| **Port 5** | TV | Wired network connection |
+| **Port 6** | TV HP Elite Mini | Connected to TV via HDMI for streaming |
+| **Port 7** | *Unassigned / Pending* | Available (or AP uplink pending confirmation) |
+| **Port 8** | *Unassigned / Pending* | Available |
 
 ---
 

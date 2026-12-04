@@ -5,9 +5,9 @@ This roadmap breaks the build into 5 incremental phases so each step adds workin
 ---
 
 ## Phase 1: Owned Hardware Baseline (Current)
-**Hardware:** Meraki Go Firewall, Meraki Go 5-Port Switch, Synology DS923+ (16TB), HP EliteDesk Mini #1 (Windows, 16GB RAM, 512GB SSD)
+**Hardware:** Meraki Go Firewall, Meraki Go 8-Port Switch, Synology DS923+ (16TB), HP EliteDesk Mini #1 (Windows, 16GB RAM, 512GB SSD)
 
-- [ ] Place the **Meraki Go Firewall** behind the ISP modem (bridge/passthrough mode if applicable) and connect the **Meraki Go 5-Port Switch** for wired lab links.
+- [ ] Place the **Meraki Go Firewall** behind the ISP modem (bridge/passthrough mode if applicable) and connect the **Meraki Go 8-Port Switch** for wired lab links.
 - [ ] Document current LAN IP assignments and reserve static DHCP leases on the Meraki Go Firewall for the Synology DS923+ and HP EliteDesk Mini #1.
 - [ ] Configure Synology DS923+ storage pool, Btrfs snapshots, SMB shares (Documents, Photos), and Plex Media Server.
 - [ ] Enable SNMPv3 on Synology DSM for monitoring.
@@ -25,7 +25,7 @@ This roadmap breaks the build into 5 incremental phases so each step adds workin
 - [ ] Rack and rack-shelf existing Synology DS923+ and HP EliteDesk Mini #1 onto UPS-protected outlets.
 - [ ] Configure UPS graceful shutdown integration (NUT / Synology UPS server).
 - [ ] Configure Aruba 2930F 24-Port switch with VLANs (`10, 20, 30, 40, 50, 60, 99`) per [docs/network-and-vlans.md](network-and-vlans.md).
-- [ ] Deploy FortiGate VM (temporary host or directly on Server #1 once acquired), migrate lab switching/routing off the Meraki Go 5-Port Switch & Firewall onto the Aruba 2930F + FortiGate VM, and enforce inter-VLAN firewall policies and VPN (optionally repurposing the Meraki Go gear for home edge or the offsite node).
+- [ ] Deploy FortiGate VM (temporary host or directly on Server #1 once acquired), migrate lab switching/routing off the Meraki Go 8-Port Switch & Firewall onto the Aruba 2930F + FortiGate VM, and enforce inter-VLAN firewall policies and VPN (optionally repurposing the Meraki Go gear for home edge or the offsite node).
 
 ---
 

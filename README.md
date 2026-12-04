@@ -9,7 +9,7 @@ A documented, phased blueprint for building a segmented, monitored, and security
 | Component | Status | Role |
 | :--- | :--- | :--- |
 | **Meraki Go Firewall** | Owned | Phase 1 edge firewall & DHCP/routing (replaced/supplemented by FortiGate VM in Phase 2) |
-| **Meraki Go 5-Port Switch** | Owned | Phase 1 desktop/LAN switching for Synology DS923+ and HP EliteDesk Mini #1 |
+| **Meraki Go 8-Port Switch** | Owned | Phase 1 LAN switching for NAS, deskstation, rack/TV HP Elite Minis, and TV |
 | **Synology DS923+ (16TB)** | Owned | Primary storage, Plex, Photos, Documents, local snapshots |
 | **HP EliteDesk Mini #1 (Windows, 16GB / 512GB)** | Owned | Phase 1 monitoring & core services (LibreNMS, Uptime Kuma, Docker, Pi-hole) |
 | **Aruba 2930F 24-Port Switch** | Planned | Layer 3 managed switching, VLANs, SPAN/port mirroring |
